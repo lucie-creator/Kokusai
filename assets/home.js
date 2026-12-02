@@ -13,8 +13,8 @@ const band=hero.querySelector('.band'),photo=band.querySelector(':scope > .media
  seal=win.querySelector('.ground'),film=seal.querySelector('.media');
 const wide=matchMedia('(min-width:901px)'),calm=matchMedia('(prefers-reduced-motion: reduce)');
 const HOLD=1.2,OPEN_H=.35,FOLLOW=.12,DRIFT=.05,WHITE=[255,255,255];
-// the accent the rectangle starts in: the page's --red token (red on the site, blue on index-blue.html)
-const RED=(h=>/^#[0-9a-f]{6}$/i.test(h)?[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)):[212,55,42])(getComputedStyle(hero).getPropertyValue('--red').trim());
+// the accent the rectangle starts in: the page's --red token (electric blue)
+const RED=(h=>/^#[0-9a-f]{6}$/i.test(h)?[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)):[31,79,255])(getComputedStyle(hero).getPropertyValue('--red').trim());
 const cl=x=>Math.min(1,Math.max(0,x)),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 // a softer curve for the opening, so it opens gently, gathers, and settles (quint in-out)
 const io5=x=>x<.5?16*x**5:1-Math.pow(-2*x+2,5)/2;

@@ -20,7 +20,7 @@ img{max-width:100%}
    KBA variables; sizes scale down from the 1440 design with vw. Services borrow Meridian's pinned stage (one service per
    ~140vh of scroll, text rising in and out) with The Seal's red shapes playing in the centre column; the audience list,
    Tokyo–Sydney map and affiliations come from Meridian. */
-#kba{--bg:#fbfbf9;--stone:#e5e4e0;--card:#eeedea;--ink:#151515;--ink2:#4a4945;--mute:#66655f;--line:#d6d5d0;--line2:#c9c7c1;--red:#d4372a;--red-deep:#bf3125;--on-accent:#fbfbf9;--on-red-line:rgba(251,251,249,.6);
+#kba{--bg:#fbfbf9;--stone:#e5e4e0;--card:#eeedea;--ink:#151515;--ink2:#4a4945;--mute:#66655f;--line:#d6d5d0;--line2:#c9c7c1;--red:#1F4FFF;--red-deep:#1238D6;--on-accent:#fbfbf9;--on-red-line:rgba(251,251,249,.6);
  --dot:max(16px,calc(16 * var(--vw) / 14.4));--dot-s:12px;
  /* card and item titles come in three sizes */
  --t-s:max(18px,calc(1.39 * var(--vw)));--t-m:max(22px,calc(1.81 * var(--vw)));--t-l:max(28px,calc(2.5 * var(--vw)));
@@ -216,7 +216,7 @@ img{max-width:100%}
 @property --kba-t{syntax:"<number>";inherits:true;initial-value:.3}
 #kba .map .route{--kba-t:.3;animation:kba-swish 4.4s cubic-bezier(.55,0,.3,1) infinite}
 #kba .map .route.back{animation-delay:-2.2s}
-#kba .map .swish{fill:none;stroke:#c53026;stroke-width:2;stroke-linecap:round;--d:36;stroke-dasharray:var(--d) 3000;stroke-dashoffset:calc(var(--d) * (var(--i) + 1) - var(--kba-t) * 1200);opacity:calc(1 - var(--i) * .22)}
+#kba .map .swish{fill:none;stroke:#1238D6;stroke-width:2;stroke-linecap:round;--d:36;stroke-dasharray:var(--d) 3000;stroke-dashoffset:calc(var(--d) * (var(--i) + 1) - var(--kba-t) * 1200);opacity:calc(1 - var(--i) * .22)}
 @keyframes kba-swish{0%{--kba-t:0}55%,100%{--kba-t:1}}
 
 /* services: Meridian's pinned stage. On wide screens the stage sticks for the section and steps through one service per
@@ -309,8 +309,7 @@ img{max-width:100%}
 /* the Fuji film as a red panel standing the full height of the panorama, set in from the left (as in the design) */
 #kba .pano .hanko2{position:absolute;left:11%;top:0;bottom:0;width:19.7%;background:var(--red);overflow:hidden}
 #kba .pano .hanko2 .media{width:100%;height:100%}
-/* the two homepage films: in colour, a touch darker, with a faint red wash so they sit with the brand red */
-#kba :is(.hanko .ground,.pano .hanko2)::after{content:"";position:absolute;inset:0;background:rgb(212 55 42 / .2);mix-blend-mode:multiply;pointer-events:none}
+/* the two homepage films: in colour, a touch darker */
 #kba :is(.hanko,.pano .hanko2) .media{filter:brightness(.9)}
 /* draw-ins, left to right: the Experience panel when it comes into view (home.js adds .wipe, then .in), and the hero
    rectangle on load where it isn't driven by home.js (phones); on wide screens home.js draws the hero's own wipe */
@@ -502,7 +501,7 @@ img{max-width:100%}
 #kba .orbit .ln{fill:none;stroke:var(--ink);stroke-opacity:.3;stroke-width:1;stroke-dasharray:3 3}
 #kba .orbit .ln.c{stroke-opacity:.45}
 #kba .orbit .dot{transform-box:fill-box;transform-origin:center}
-#kba .orbit .halo{fill:#EDD3D0;mix-blend-mode:multiply}
+#kba .orbit .halo{fill:#D3DCFF;mix-blend-mode:multiply}
 #kba .orbit .core{fill:var(--red)}
 #kba .orbit .cl{fill:var(--bg);stroke:var(--ink);stroke-opacity:.45;stroke-width:1}
 #kba .orbit .clc{fill:var(--ink)}
