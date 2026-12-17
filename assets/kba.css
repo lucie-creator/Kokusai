@@ -67,7 +67,8 @@ img{max-width:100%}
 #kba{--navh:max(64px,calc(5 * var(--vw)))}
 #kba .logo{display:flex;align-items:center;gap:max(8px,calc(.69 * var(--vw)))}
 #kba .logo b{font-size:max(22px,calc(1.81 * var(--vw)));line-height:1;font-weight:600;letter-spacing:-.04em}
-#kba .logo img{width:max(10px,calc(.76 * var(--vw)));height:auto;aspect-ratio:1}
+/* the mark: two overlapping circles (Australia and Japan), the shared lens in solid blue */
+#kba .logo img{width:max(15.5px,calc(1.17 * var(--vw)));height:auto;aspect-ratio:17/11}
 #kba .logo small{font-size:max(9px,calc(.69 * var(--vw)));line-height:1.3;letter-spacing:.12em;text-transform:uppercase}
 
 /* hero: nav 72, intro, Sydney band 283; the hanko (2:3 rectangle) sits over the band's top edge */
@@ -105,7 +106,19 @@ img{max-width:100%}
 #kba .panel.instant{transition:none}
 #kba .scrim{position:fixed;inset:0;z-index:29;background:rgba(21,21,21,.1);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s linear .2s}
 #kba.menu-open .scrim{opacity:1;visibility:visible;transition-delay:0s}
-#kba .mega{left:0;right:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:max(48px,calc(48 * var(--vw) / 14.4));padding:max(32px,calc(3.3 * var(--vw))) var(--g);border-top:1px solid var(--line)}
+#kba .mega{left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:max(40px,calc(56 * var(--vw) / 14.4)) var(--g) max(56px,calc(80 * var(--vw) / 14.4));border-top:1px solid var(--line)}
+/* three equal columns split by hairlines, each led by a small grey label */
+#kba .mega > .col{padding:0 max(20px,calc(24 * var(--vw) / 14.4)) 0 max(32px,calc(48 * var(--vw) / 14.4))}
+#kba .mega > .col:first-child{padding-left:0}
+#kba .mega > .col + .col{border-left:1px solid var(--line)}
+#kba .mega .eb{margin-bottom:max(8px,calc(12 * var(--vw) / 14.4))}
+/* a link with a line of description under it */
+#kba .links.rich{gap:max(14px,calc(18 * var(--vw) / 14.4))}
+#kba .links.rich li{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#kba .links.rich .mdesc{max-width:40ch;margin:0}
+/* the lead offer (Advisory Board Services): in the accent, its arrow always showing */
+#kba .links a.feat{color:var(--red)}
+#kba .links a.feat::after{opacity:1;transform:none}
 #kba .drop{left:calc(-1 * max(24px,calc(2.2 * var(--vw))));min-width:max(300px,calc(300 * var(--vw) / 14.4));padding:max(20px,calc(20 * var(--vw) / 14.4)) max(24px,calc(2.2 * var(--vw))) max(24px,calc(24 * var(--vw) / 14.4));border-top:1px solid var(--line)}
 #kba .menu .col{display:flex;flex-direction:column;gap:max(16px,calc(16 * var(--vw) / 14.4))}
 #kba .links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -117,7 +130,8 @@ img{max-width:100%}
 @media (hover:hover) and (pointer:fine){
 #kba .links a::after{opacity:0;transform:translateX(-4px)}
 #kba .links a:hover::after,#kba .links a:focus-visible::after{opacity:1;transform:translateX(4px)}
-#kba .links a[aria-current]::after{opacity:1;transform:none}
+#kba .links a[aria-current]::after,#kba .links a.feat::after{opacity:1;transform:none}
+#kba .links a.feat:hover::after{transform:translateX(4px)}
 }
 #kba .menu .mdesc{max-width:34ch;margin-top:calc(-1 * max(10px,calc(10 * var(--vw) / 14.4)));font-size:max(15px,calc(1.11 * var(--vw)));line-height:1.45;color:var(--ink2)}
 #kba .mtoggle{display:none}
@@ -309,8 +323,9 @@ img{max-width:100%}
 /* the Fuji film as a red panel standing the full height of the panorama, set in from the left (as in the design) */
 #kba .pano .hanko2{position:absolute;left:11%;top:0;bottom:0;width:19.7%;background:var(--red);overflow:hidden}
 #kba .pano .hanko2 .media{width:100%;height:100%}
-/* the two homepage films: black and white, multiplied onto the blue panel behind them for the brand tint */
-#kba :is(.hanko,.pano .hanko2) .media{filter:grayscale(1) contrast(1.05) brightness(1.25);mix-blend-mode:multiply}
+/* the two homepage films: black and white under a half-strength blue tint (a multiplied layer at 50%) */
+#kba :is(.hanko,.pano .hanko2) .media{filter:grayscale(1) contrast(1.05) brightness(1.1)}
+#kba :is(.hanko .ground,.pano .hanko2)::after{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:.5;pointer-events:none}
 /* draw-ins, left to right: the Experience panel when it comes into view (home.js adds .wipe, then .in), and the hero
    rectangle on load where it isn't driven by home.js (phones); on wide screens home.js draws the hero's own wipe */
 @keyframes kba-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -354,6 +369,7 @@ img{max-width:100%}
   #kba .panel{position:static;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;background:none;border:0;padding:0 0 max(24px,calc(24 * var(--vw) / 14.4));min-width:0}
   #kba .panel.open{display:block}
   #kba .mega.open{display:grid;grid-template-columns:1fr;gap:max(28px,calc(28 * var(--vw) / 14.4))}
+  #kba .mega > .col,#kba .mega > .col + .col{padding:0;border:0}
   #kba .hmain{padding:max(48px,calc(48 * var(--vw) / 14.4)) var(--g) calc(calc(36 * var(--vw)) + 24px)}
   #kba .hsub{flex-direction:column;align-items:flex-start;gap:max(24px,calc(24 * var(--vw) / 14.4))}
   #kba .hanko{width:calc(36 * var(--vw));bottom:auto;top:calc(-38 * var(--vw));right:var(--g)}
