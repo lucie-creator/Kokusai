@@ -68,7 +68,7 @@ img{max-width:100%}
 #kba .logo{display:flex;align-items:center;gap:max(8px,calc(.69 * var(--vw)))}
 #kba .logo b{font-size:max(22px,calc(1.81 * var(--vw)));line-height:1;font-weight:600;letter-spacing:-.04em}
 /* the mark: two overlapping circles (Australia and Japan), the shared lens in solid blue */
-#kba .logo img{width:max(15.5px,calc(1.17 * var(--vw)));height:auto;aspect-ratio:17/11}
+#kba .logo img{width:max(20px,calc(1.52 * var(--vw)));height:auto;aspect-ratio:17/11}
 #kba .logo small{font-size:max(9px,calc(.69 * var(--vw)));line-height:1.3;letter-spacing:.12em;text-transform:uppercase}
 
 /* hero: nav 72, intro, Sydney band 283; the hanko (2:3 rectangle) sits over the band's top edge */
