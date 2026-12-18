@@ -65,11 +65,11 @@ img{max-width:100%}
    scales proportionally from the 1440 design up to 2000 and then holds (content also stops at 2000 wide) */
 #kba{--vw:min(1vw,20px)}
 #kba{--navh:max(64px,calc(5 * var(--vw)))}
-#kba .logo{display:flex;align-items:center;gap:max(8px,calc(.69 * var(--vw)))}
-#kba .logo b{font-size:max(22px,calc(1.81 * var(--vw)));line-height:1;font-weight:600;letter-spacing:-.04em}
-/* the mark: two overlapping circles (Australia and Japan), the shared lens in solid blue */
-#kba .logo img{width:max(20px,calc(1.52 * var(--vw)));height:auto;aspect-ratio:17/11}
-#kba .logo small{font-size:max(9px,calc(.69 * var(--vw)));line-height:1.3;letter-spacing:.12em;text-transform:uppercase}
+/* the logo: KBA and its two circles as one drawing (kba-logo.svg), then the name as text, its two lines spanning
+   exactly the height of the KBA letters (top of KOKUSAI level with the top of KBA, foot of ADVISORY with its foot) */
+#kba .logo{--lh:max(16px,calc(1.3 * var(--vw)));display:flex;align-items:center;gap:calc(var(--lh) * .5)}
+#kba .logo .lmark{display:block;height:var(--lh);width:auto;aspect-ratio:1811/435}
+#kba .logo small{display:block;font-size:calc(var(--lh) * .565);line-height:calc(var(--lh) * .59);letter-spacing:.12em;text-transform:uppercase;translate:0 calc(var(--lh) * -.035)}
 
 /* hero: nav 72, intro, Sydney band 283; the hanko (2:3 rectangle) sits over the band's top edge */
 /* hero: the copy keeps the first screen above the band's top edge (as much white space as before); the band itself
@@ -1458,7 +1458,7 @@ html:lang(ja) #kba .stmt{font-size:max(20px,calc(2 * var(--vw)))}
 html:lang(ja) #kba .foot-line{font-size:max(22px,calc(2.3 * var(--vw)))}
 html:lang(ja) #kba .ahead .h2{font-size:max(28px,calc(3.4 * var(--vw)))}
 /* Latin-only marks keep their own tracking */
-html:lang(ja) #kba :is(.logo b,.logo small,.foot-mark,.clock .t,.no,.yr b,.kfacts dt){font-feature-settings:normal}
+html:lang(ja) #kba :is(.logo small,.foot-mark,.clock .t,.no,.yr b,.kfacts dt){font-feature-settings:normal}
 html:lang(ja) #kba em{font-style:normal}
 /* pagination under the Insights and Experience listings (pager.js): small square boxes in the same line and
    hover as the arrow buttons, the current page filled blue */
